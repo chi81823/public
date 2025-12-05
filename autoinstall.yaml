@@ -1,0 +1,33 @@
+#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: diaeap
+    username: sie
+    password: "$6$.cjO.oEo/LG.uUXG$SFGhNKTlObGbQ9OXhY6x35naLzC9Xc5UPWrXiZUZvad.iMJ/w1bCqcG57U8ibOc8DoVV2bcnjdtfsGiIfhYWX0"
+  keyboard:
+    layout: us
+  locale: en_US.UTF-8
+  timezone: Asia/Taipei
+  apt:
+    sources:
+      custom:
+        uri: "file:///cdrom"
+        suites: [custom]
+        components: [main]
+  packages:
+    - vim
+    - curl
+    - htop
+    - ansible
+    - openssh-server
+  ssh:
+    install-server: true
+    authorized-keys: []
+    allow-pw: true
+  storage:
+    layout:
+      name: lvm
+  late-commands:
+    - curtin in-target --target=/target systemctl enable ssh
+    - curtin in-target --target=/target systemctl start ssh
